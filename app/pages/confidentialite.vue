@@ -39,7 +39,7 @@ useSeoMeta({
 
     <h2 class="mt-6 text-xl font-bold">Contact</h2>
     <p class="mt-2 text-gray-700">
-      Questions relatives à la confidentialité : contact@mon-cv-ats.fr
+      Questions relatives à la confidentialité : webinnov.paris@gmail.com
     </p>
   </div>
 </template>

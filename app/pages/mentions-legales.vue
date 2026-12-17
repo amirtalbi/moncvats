@@ -12,7 +12,7 @@ useSeoMeta({
     <h2 class="mt-6 text-xl font-bold">Éditeur du site</h2>
     <p class="mt-2 text-gray-700">
       Le Générateur de CV ATS est un service en ligne édité à titre personnel.
-      Contact : contact@mon-cv-ats.fr
+      Contact : webinnov.paris@gmail.com
     </p>
 
     <h2 class="mt-6 text-xl font-bold">Hébergement</h2>
