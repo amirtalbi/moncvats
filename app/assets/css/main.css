@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+
+/* Sources explicites : la détection automatique exige un dépôt git. */
+@source '../app.vue';
+@source '../components/**/*.vue';
+@source '../composables/**/*.ts';
+@source '../data/**/*.ts';
+@source '../layouts/**/*.vue';
+@source '../lib/**/*.ts';
+@source '../pages/**/*.vue';
+@source '../stores/**/*.ts';
+@source '../types/**/*.ts';
+@source '../utils/**/*.ts';
+
+/* ---------- Rendu CV ATS (aperçu + print) ---------- */
+
+.cv-ats {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #111827;
+  background: #ffffff;
+  line-height: 1.45;
+}
+
+.cv-ats h1 {
+  font-size: 22px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cv-ats .cv-contact {
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.cv-ats .cv-section-title {
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #111827;
+  margin-top: 14px;
+  padding-bottom: 2px;
+}
+
+.cv-ats .cv-item {
+  margin-top: 8px;
+}
+
+.cv-ats .cv-item-head {
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.cv-ats .cv-item-sub {
+  font-size: 11px;
+  color: #374151;
+}
+
+.cv-ats .cv-dates {
+  font-size: 11px;
+  color: #374151;
+}
+
+.cv-ats .cv-bullet {
+  font-size: 11px;
+  margin-left: 14px;
+}
+
+.cv-ats .cv-bullet::before {
+  content: '\2022  ';
+}
+
+.cv-ats .cv-line {
+  font-size: 11px;
+}
+
+/* Impression : le PDF client peut aussi passer par window.print() en secours */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .cv-ats,
+  .cv-ats * {
+    visibility: visible;
+  }
+  .cv-ats {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

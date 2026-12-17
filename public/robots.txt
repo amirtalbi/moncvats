@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /editeur
+
+Sitemap: https://cv-ats.example.com/sitemap.xml

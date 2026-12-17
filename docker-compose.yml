@@ -1,0 +1,19 @@
+# Deploiement MVP : Docker + Traefik sur VPS OVH (CdC §5).
+services:
+  cv-ats:
+    build: .
+    container_name: cv-ats
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=proxy
+      - traefik.http.routers.cv-ats.rule=Host(`cv-ats.example.com`)
+      - traefik.http.routers.cv-ats.entrypoints=websecure
+      - traefik.http.routers.cv-ats.tls.certresolver=letsencrypt
+      - traefik.http.services.cv-ats.loadbalancer.server.port=80
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
