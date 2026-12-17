@@ -18,6 +18,8 @@ export default defineNuxtConfig({
         ...METIERS.map((m) => `/cv-ats-${m.slug}`),
         '/guides/cv-ats',
         '/guides/erreurs-cv-ats',
+        '/exemples',
+        '/a-propos',
         '/mentions-legales',
         '/confidentialite'
       ]

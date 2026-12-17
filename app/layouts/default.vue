@@ -52,6 +52,8 @@ onUnmounted(() => {
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-sm text-gray-500">
         <p>Générateur de CV compatible ATS — gratuit, sans compte, données conservées dans votre navigateur.</p>
         <nav class="flex gap-4">
+          <NuxtLink to="/exemples" class="hover:text-emerald-700">Exemples</NuxtLink>
+          <NuxtLink to="/a-propos" class="hover:text-emerald-700">À propos</NuxtLink>
           <NuxtLink to="/mentions-legales" class="hover:text-emerald-700">Mentions légales</NuxtLink>
           <NuxtLink to="/confidentialite" class="hover:text-emerald-700">Confidentialité</NuxtLink>
         </nav>

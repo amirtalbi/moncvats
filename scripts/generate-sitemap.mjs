@@ -20,6 +20,8 @@ const routes = [
   ...METIER_SLUGS.map((slug) => `/cv-ats-${slug}`),
   '/guides/cv-ats',
   '/guides/erreurs-cv-ats',
+  '/exemples',
+  '/a-propos',
   '/mentions-legales',
   '/confidentialite'
 ]

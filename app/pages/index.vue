@@ -153,6 +153,7 @@ useHead({
           <NuxtLink to="/cv-ats-chauffeur-livreur" class="text-emerald-700 font-semibold hover:underline">chauffeur-livreur</NuxtLink>,
           <NuxtLink to="/cv-ats-vendeur" class="text-emerald-700 font-semibold hover:underline">vendeur</NuxtLink>,
           <NuxtLink to="/cv-ats-infirmier" class="text-emerald-700 font-semibold hover:underline">infirmier</NuxtLink>…
+          Ou parcourez la <NuxtLink to="/exemples" class="text-emerald-700 font-semibold hover:underline">galerie d'exemples de CV</NuxtLink>.
         </p>
       </div>
     </section>
