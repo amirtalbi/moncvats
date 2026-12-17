@@ -12,6 +12,173 @@
 @source '../types/**/*.ts';
 @source '../utils/**/*.ts';
 
+/* ---------- Identité « encre sur papier, feutre jaune » ----------
+   Remap global des couleurs Tailwind : vert émeraude et gris neutres ->
+   encre / papier / filets. Tout le site existant se recolorie sans
+   toucher le markup des pages. */
+@theme {
+  --font-display: Georgia, 'Times New Roman', Times, serif;
+
+  --color-emerald-50: #f6f5f0;
+  --color-emerald-100: #efede6;
+  --color-emerald-200: #e4e2da;
+  --color-emerald-300: #c9c6bc;
+  --color-emerald-600: #2a2d33;
+  --color-emerald-700: #1a1c20;
+  --color-emerald-800: #101214;
+
+  --color-gray-50: #fbfbf9;
+  --color-gray-100: #f4f4f1;
+  --color-gray-200: #e4e2da;
+  --color-gray-300: #c9c6bc;
+  --color-gray-600: #5a5e66;
+  --color-gray-700: #3a3d44;
+  --color-gray-900: #1a1c20;
+}
+
+:root {
+  --ink: #1a1c20;
+  --paper: #fbfbf9;
+  --sheet: #ffffff;
+  --mark: #ffd84d;
+  --mark-soft: #fff3c4;
+  --line: #e4e2da;
+  --slate: #5a5e66;
+  --bad: #b3261e;
+  --font-display: Georgia, 'Times New Roman', Times, serif;
+  --font-sans: system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+/* Focus clavier visible partout */
+a:focus-visible,
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Signature : le feutre jaune ---------- */
+.mark {
+  background: linear-gradient(to bottom, transparent 46%, var(--mark) 46%);
+  padding: 0 0.1em;
+}
+.mark-soft {
+  background: var(--mark-soft);
+}
+
+/* Boutons : encre (primaire discret) ou feutre (accent unique, hero) */
+.btn {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 0.65rem 1.15rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.btn-ink {
+  background: var(--ink);
+  color: #fff;
+}
+.btn-ink:hover {
+  background: #000;
+}
+.btn-mark {
+  background: var(--mark);
+  color: var(--ink);
+}
+.btn-mark:hover {
+  background: #f5cd35;
+}
+.btn-line {
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: transparent;
+}
+.btn-line:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* La feuille (papier) : surface blanche, filet, rayon très faible */
+.sheet {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+/* Filet de section */
+.rule {
+  border-top: 1px solid var(--line);
+}
+
+/* Numéral de marge (séquences réelles uniquement) */
+.num {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--slate);
+}
+
+/* Lien texte : soulignement fin, jamais de flèche ajoutée */
+.link {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--mark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.link:hover {
+  text-decoration-color: var(--ink);
+}
+
+/* Pastilles de résultat d'audit */
+.dot {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 2px;
+  flex: none;
+}
+.dot-ok {
+  background: var(--ink);
+}
+.dot-warn {
+  background: var(--mark);
+}
+.dot-fail {
+  background: var(--bad);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* ---------- Rendu CV ATS (aperçu + print) ---------- */
 
 .cv-ats {

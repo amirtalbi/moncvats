@@ -16,6 +16,7 @@ export default defineNuxtConfig({
         '/cv-ats-developpeur',
         // Pages métier dérivées de la source unique (app/data/metiers.ts).
         ...METIERS.map((m) => `/cv-ats-${m.slug}`),
+        '/testeur-ats',
         '/guides/cv-ats',
         '/guides/erreurs-cv-ats',
         '/exemples',
