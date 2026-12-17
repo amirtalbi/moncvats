@@ -4,6 +4,17 @@ import { adSenseClient, getConsent, loadAdSenseScript } from '~/composables/useA
 
 const adClient = adSenseClient()
 
+const isDark = ref(false)
+
+// Bascule thème : classe .dark + choix mémorisé (état initial posé avant le
+// paint par le script inline de app.vue).
+function toggleTheme() {
+  const dark = !document.documentElement.classList.contains('dark')
+  document.documentElement.classList.toggle('dark', dark)
+  localStorage.setItem('cv-ats:theme', dark ? 'dark' : 'light')
+  isDark.value = dark
+}
+
 // Charge le script AdSense uniquement si configure + consentement accorde.
 function syncAdsScript() {
   if (adClient && getConsent() === 'granted') loadAdSenseScript(adClient)
@@ -14,6 +25,7 @@ function onConsentChange() {
 }
 
 onMounted(() => {
+  isDark.value = document.documentElement.classList.contains('dark')
   syncAdsScript()
   window.addEventListener('adsense:consent', onConsentChange)
 })
@@ -34,6 +46,15 @@ onUnmounted(() => {
           <NuxtLink to="/testeur-ats" class="link">Testeur ATS</NuxtLink>
           <NuxtLink to="/modele-cv-ats" class="hover:underline">Modèle</NuxtLink>
           <NuxtLink to="/editeur" class="btn btn-mark">Créer mon CV</NuxtLink>
+          <button
+            type="button"
+            class="rounded border border-gray-300 px-2 py-1 text-sm leading-none"
+            :aria-label="isDark ? 'Activer le mode clair' : 'Activer le mode sombre'"
+            :title="isDark ? 'Mode clair' : 'Mode sombre'"
+            @click="toggleTheme"
+          >
+            {{ isDark ? '☀' : '☾' }}
+          </button>
         </nav>
       </div>
     </header>

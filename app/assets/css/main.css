@@ -49,6 +49,53 @@
   --font-sans: system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
 }
 
+/* ---------- Mode sombre (classe .dark posée avant le paint par le script thème) ----------
+   Même pattern que le @theme : on inverse papier/encre, le feutre jaune
+   reste l'accent. shortcut : --color-white sert aussi de texte sur boutons
+   encre (text-white) et bascule avec eux ; si du texte blanc doit un jour
+   rester blanc sur fond coloré, sortir ces éléments en classe dédiée. */
+:root.dark {
+  color-scheme: dark;
+  --ink: #e8e6e1;
+  --paper: #17181c;
+  --sheet: #1f2126;
+  --mark-soft: #4d431f;
+  --line: #3a3d44;
+  --slate: #a2a5ad;
+  --bad: #f27272;
+
+  --color-gray-50: #17181c;
+  --color-gray-200: #3a3d44;
+  --color-gray-300: #4a4d55;
+  --color-gray-500: #8b8e96;
+  --color-gray-600: #a2a5ad;
+  --color-gray-700: #d3d1cb;
+  --color-gray-800: #c9c6bc;
+  --color-gray-900: #e8e6e1;
+  --color-white: #1f2126;
+  --color-red-50: #3a2222;
+  --color-red-200: #7f4545;
+  --color-red-600: #f27272;
+  --color-emerald-50: #1f2126;
+  --color-emerald-100: #2a2d33;
+  --color-emerald-200: #3a3d44;
+  --color-emerald-600: #d3d1cb;
+  --color-emerald-700: #e8e6e1;
+  --color-emerald-800: #d3d1cb;
+}
+
+/* Le feutre jaune reste vif : le texte qui repose dessus reste sombre. */
+:root.dark .btn-mark {
+  color: #1a1c20;
+}
+:root.dark .btn-ink:hover {
+  background: #d3d1cb;
+}
+/* Surligneur feutre atténué : texte clair lisible par-dessus. */
+:root.dark .mark {
+  background: linear-gradient(to bottom, transparent 46%, rgba(255, 216, 77, 0.3) 46%);
+}
+
 /* ---------- Base ---------- */
 body {
   background: var(--paper);
@@ -62,6 +109,14 @@ h2,
 h3 {
   font-family: var(--font-display);
   letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+/* Champs de formulaire : fond suivi du thème (défaut navigateur = blanc figé). */
+input,
+textarea,
+select {
+  background: var(--sheet);
   color: var(--ink);
 }
 
@@ -96,7 +151,7 @@ summary:focus-visible {
 }
 .btn-ink {
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
 }
 .btn-ink:hover {
   background: #000;
@@ -115,7 +170,7 @@ summary:focus-visible {
 }
 .btn-line:hover {
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
 }
 
 /* La feuille (papier) : surface blanche, filet, rayon très faible */
