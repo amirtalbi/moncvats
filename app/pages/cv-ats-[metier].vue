@@ -10,8 +10,9 @@ export function generateRoutes() {
 <script setup lang="ts">
 import { METIERS } from '~/data/metiers'
 import { sampleCv } from '~/data/seed'
+import { exempleCvPour } from '~/data/exempleCv'
 import CvPreview from '~/components/CvPreview.vue'
-import type { SelectionOffre } from '~/types/cv'
+import type { CvData, SelectionOffre } from '~/types/cv'
 
 const route = useRoute()
 const slug = computed(() =>
@@ -25,15 +26,16 @@ useSeoMeta({
     `Modèle de CV ATS pour ${metier.value?.nom ?? 'un métier'} : structure, mots-clés importants et exemple à adapter gratuitement.`
 })
 
-const cv = sampleCv()
-const selection: SelectionOffre = {
+// Exemple de CV spécifique au métier (mots-clés du métier), pas un CV générique.
+const cv = computed<CvData>(() => (metier.value ? exempleCvPour(metier.value) : sampleCv()))
+const selection = computed<SelectionOffre>(() => ({
   offreTexte: '',
   inclus: {
-    experiences: cv.experiences.map((e) => e.id),
-    missions: cv.experiences.flatMap((e) => e.missions.map((m) => m.id)),
-    competences: cv.competences.map((c) => c.id)
+    experiences: cv.value.experiences.map((e) => e.id),
+    missions: cv.value.experiences.flatMap((e) => e.missions.map((m) => m.id)),
+    competences: cv.value.competences.map((c) => c.id)
   }
-}
+}))
 </script>
 
 <template>
@@ -57,8 +59,8 @@ const selection: SelectionOffre = {
 
       <h2 class="mt-8 text-xl font-bold">Exemple de structure ATS</h2>
       <p class="mt-2 text-gray-700">
-        Reprenez cette structure dans l'éditeur : saisissez votre base une fois, puis adaptez-la
-        au texte de chaque offre.
+        Exemple de structure pour ce métier : reprenez-le dans l'éditeur, saisissez votre base une
+        fois, puis adaptez-la au texte de chaque offre.
       </p>
       <div class="mt-4">
         <CvPreview :cv="cv" :selection="selection" />
