@@ -14,6 +14,10 @@ ENV SITE_URL=$SITE_URL
 #   docker build --build-arg NUXT_PUBLIC_UMAMI_SCRIPT_URL=https://jefe-umami-trafic.mon-cv-ats.fr/script.js .
 ARG NUXT_PUBLIC_UMAMI_SCRIPT_URL=""
 ENV NUXT_PUBLIC_UMAMI_SCRIPT_URL=$NUXT_PUBLIC_UMAMI_SCRIPT_URL
+# Identifiant du site dans Umami (UUID copie depuis le tableau de bord apres
+# creation du site — voir DEPLOY.md §5). Sans valeur, le tracker n'est pas emis.
+ARG NUXT_PUBLIC_UMAMI_WEBSITE_ID=""
+ENV NUXT_PUBLIC_UMAMI_WEBSITE_ID=$NUXT_PUBLIC_UMAMI_WEBSITE_ID
 COPY package.json package-lock.json* ./
 RUN npm ci --no-audit --no-fund
 COPY . .

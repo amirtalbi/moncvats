@@ -26,6 +26,9 @@ cat > .env <<'EOF'
 NUXT_PUBLIC_ADSENSE_CLIENT=ca-pub-3447912239358738
 SITE_URL=https://mon-cv-ats.fr
 NUXT_PUBLIC_UMAMI_SCRIPT_URL=https://jefe-umami-trafic.mon-cv-ats.fr/script.js
+# UUID du site dans Umami : à remplir après la création du site dans le
+# tableau de bord (voir §5). Vide = aucun tracker émis.
+NUXT_PUBLIC_UMAMI_WEBSITE_ID=
 # Secrets analytics : générer avec openssl rand -hex 32 / openssl rand -hex 16
 UMAMI_APP_SECRET=REMPLACER-par-openssl-rand-hex-32
 UMAMI_DB_PASSWORD=REMPLACER-par-openssl-rand-hex-16
@@ -91,33 +94,41 @@ les pages, absent du sitemap et du robots.txt, réponses avec en-tête
 - Les données sont conservées indéfiniment par défaut ; suppression manuelle
   possible depuis le tableau de bord ou en SQL sur `umami-db`.
 
-### Mise en place
+### Mise en place (2 étapes : le site a besoin de l'UUID créé dans Umami)
 
 1. DNS : A record `jefe-umami-trafic.mon-cv-ats.fr` → IP du VPS (§1).
-2. `.env` : les 3 variables analytics sont déjà dans le heredoc du §2
-   (`NUXT_PUBLIC_UMAMI_SCRIPT_URL`, `UMAMI_APP_SECRET`, `UMAMI_DB_PASSWORD`).
+2. `.env` : les variables analytics sont déjà dans le heredoc du §2
+   (`NUXT_PUBLIC_UMAMI_SCRIPT_URL`, `NUXT_PUBLIC_UMAMI_WEBSITE_ID` vide,
+   `UMAMI_APP_SECRET`, `UMAMI_DB_PASSWORD`).
 3. `docker compose up -d --build` : les services `umami` + `umami-db` démarrent
    avec le site (la base n'est jamais exposée, réseau interne uniquement).
+   Le tracker n'est pas encore émis (UUID manquant) — normal à cette étape.
 
-### Première connexion
+### Première connexion + activation du tracker
 
 1. Ouvrir `https://jefe-umami-trafic.mon-cv-ats.fr`.
 2. Identifiants initiaux : **admin / umami** → changer le mot de passe
    immédiatement (Paramètres → Profile), puis activer le 2FA si souhaité.
-3. Settings → Websites → ajouter le site `mon-cv-ats.fr`.
+3. Settings → Websites → **Add website** (hostname `mon-cv-ats.fr`).
+4. Ouvrir le site dans le tableau de bord → section code de suivi :
+   `<script defer src="…/script.js" data-website-id="UUID"></script>` →
+   copier l'**UUID** (`data-website-id`).
+5. `.env` du VPS : `NUXT_PUBLIC_UMAMI_WEBSITE_ID=<uuid>` puis
+   `docker compose up -d --build cv-ats` (régénération du site avec le tracker).
 
 ### Intégration côté site
 
 - Le tracker est injecté par `app/plugins/analytics.client.ts` (une seule fois,
-  toutes pages), configuré au build via `NUXT_PUBLIC_UMAMI_SCRIPT_URL`
-  (Dockerfile + docker-compose). Sans cette variable, aucun script n'est émis.
-- `data-domain` est dérivé de `SITE_URL` (sans `www`) : apex et www sont
-  regroupés dans une seule entrée du tableau de bord.
+  toutes pages), configuré au build via `NUXT_PUBLIC_UMAMI_SCRIPT_URL` +
+  `NUXT_PUBLIC_UMAMI_WEBSITE_ID` (Dockerfile + docker-compose). Sans ces deux
+  variables, aucun script n'est émis.
+- Umami v3 attribue les pageviews par UUID (`data-website-id`) : apex et
+  `www.mon-cv-ats.fr` sont automatiquement regroupés dans la même entrée.
 
 ### Vérification
 
 - `curl -I https://jefe-umami-trafic.mon-cv-ats.fr` → 200 avec
   `X-Robots-Tag: noindex, nofollow`.
-- Visiter `https://mon-cv-ats.fr` → une pageview apparaît dans le dashboard
-  sous quelques secondes.
+- Après régénération du site avec l'UUID : visiter `https://mon-cv-ats.fr` →
+  une pageview apparaît dans le dashboard sous quelques secondes.
 - `curl -s https://mon-cv-ats.fr/robots.txt` : aucune mention du sous-domaine.
