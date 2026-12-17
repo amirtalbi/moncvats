@@ -44,6 +44,15 @@ const selection = computed<SelectionOffre>(() => ({
       <h1 class="text-3xl font-bold">CV ATS {{ metier.nom }} : modèle et conseils</h1>
       <p class="mt-3 text-gray-700">{{ metier.conseil }}</p>
 
+      <h2 class="mt-8 text-xl font-bold">Compétences à mettre en avant</h2>
+      <p class="mt-2 text-gray-700">
+        Voici les compétences que les recruteurs et les filtres ATS attendent pour un profil
+        {{ metier.nom }} :
+      </p>
+      <ul class="mt-3 list-disc space-y-1 pl-5 text-gray-700">
+        <li v-for="c in metier.competences" :key="c">{{ c }}</li>
+      </ul>
+
       <h2 class="mt-8 text-xl font-bold">Mots-clés souvent cités dans les offres</h2>
       <ul class="mt-3 flex flex-wrap gap-2">
         <li
@@ -54,6 +63,30 @@ const selection = computed<SelectionOffre>(() => ({
           {{ mot }}
         </li>
       </ul>
+
+      <h2 class="mt-8 text-xl font-bold">Erreurs fréquentes à éviter</h2>
+      <p class="mt-2 text-gray-700">
+        Ces erreurs sont spécifiques aux CV de {{ metier.nom }} et font souvent rejeter la
+        candidature par les filtres :
+      </p>
+      <ul class="mt-3 space-y-2">
+        <li
+          v-for="e in metier.erreurs"
+          :key="e"
+          class="rounded-lg border border-gray-200 p-3 text-sm text-gray-700"
+        >
+          {{ e }}
+        </li>
+      </ul>
+
+      <h2 class="mt-8 text-xl font-bold">Exemple de titres de sections</h2>
+      <p class="mt-2 text-gray-700">
+        Les titres de sections standards sont mieux reconnus par les parseurs. Pour ce métier,
+        voici une structure de sections adaptée :
+      </p>
+      <ol class="mt-3 list-decimal space-y-1 pl-5 text-gray-700">
+        <li v-for="s in metier.sections" :key="s">{{ s }}</li>
+      </ol>
 
       <AdSlot slot="0000000004" format="horizontal" />
 

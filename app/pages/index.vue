@@ -5,7 +5,7 @@ useSeoMeta({
     "Créez gratuitement un CV compatible avec les logiciels de recrutement (ATS) : base réutilisable, adaptation par offre, export PDF au texte sélectionnable. Sans inscription, données conservées dans votre navigateur.",
   ogTitle: 'Générateur de CV ATS gratuit',
   ogDescription:
-    'Adaptez votre CV à chaque offre et exportez un PDF lisible par les logiciels de recrutement (ATS). Gratuit, sans compte.'
+    'Adaptez votre CV à chaque offre et exportez un PDF au texte sélectionnable, conçu pour les logiciels de recrutement (ATS). Gratuit, sans compte.'
 })
 
 const FAQ = [
@@ -23,11 +23,11 @@ const FAQ = [
   },
   {
     q: 'Le PDF est-il vraiment lisible par les ATS ?',
-    a: "Oui : le PDF est généré côté client avec du texte réel (pas d'image), une seule colonne, des puces simples et des titres de sections standards. Vous pouvez le tester par copier-coller dans un éditeur de texte."
+    a: "La mise en page est conçue pour les ATS : une seule colonne, des titres de sections standards, du texte réel sélectionnable (pas d'image). Les ATS varient selon les éditeurs — testez le rendu en copiant-collant le PDF dans un éditeur de texte."
   },
   {
     q: 'Mes données sont-elles collectées ?',
-    a: "Non. Aucune donnée n'est envoyée à un serveur : tout est stocké dans votre navigateur. Utilisez l'export JSON pour transférer votre base d'un appareil à l'autre."
+    a: "Vos données de CV ne quittent jamais votre navigateur : elles sont stockées localement (export JSON possible pour les transférer). Le site affiche en revanche des publicités (Google AdSense) dont le consentement est géré par Cookiebot — voir la politique de confidentialité pour le détail des cookies."
   }
 ]
 
@@ -71,7 +71,7 @@ const STEPS = [
             <NuxtLink to="/editeur" class="btn btn-mark">Créer mon CV</NuxtLink>
             <NuxtLink to="/testeur-ats" class="link">Tester mon CV d'abord</NuxtLink>
           </div>
-          <p class="mt-4 text-sm text-gray-600">Gratuit · sans compte · rien ne quitte votre navigateur</p>
+          <p class="mt-4 text-sm text-gray-600">Gratuit · sans compte · votre CV reste dans votre navigateur</p>
         </div>
 
         <!-- La feuille : mots-clés surlignés au feutre -->

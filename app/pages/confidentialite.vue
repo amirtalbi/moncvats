@@ -9,12 +9,13 @@ useSeoMeta({
   <div class="mx-auto max-w-3xl px-4 py-10">
     <h1 class="text-3xl font-bold">Politique de confidentialité</h1>
 
-    <h2 class="mt-6 text-xl font-bold">Aucune collecte de données personnelles</h2>
+    <h2 class="mt-6 text-xl font-bold">Vos données de CV restent chez vous</h2>
     <p class="mt-2 text-gray-700">
-      Le Générateur de CV ATS ne collecte aucune donnée personnelle : il n'y a ni compte
+      Le Générateur de CV ATS ne collecte pas vos données de CV : il n'y a ni compte
       utilisateur, ni envoi de vos informations. Votre base CV (nom, coordonnées,
       expériences, compétences) est stockée <strong>uniquement dans votre navigateur</strong>
-      (localStorage) sur votre propre appareil.
+      (localStorage) sur votre propre appareil. Le site utilise en revanche des cookies
+      publicitaires (voir la section Publicité ci-dessous).
     </p>
 
     <h2 class="mt-6 text-xl font-bold">Vos données restent chez vous</h2>

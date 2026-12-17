@@ -19,7 +19,7 @@ function analyze() {
 const FAQ = [
   {
     q: 'Mes données sont-elles envoyées ?',
-    a: 'Non. L\'analyse est entièrement calculée dans votre navigateur ; rien n\'est transmis à un serveur ni conservé.'
+    a: "Vos données ne quittent jamais votre navigateur : l'analyse est entièrement calculée localement, rien n'est transmis ni conservé. Le site affiche des publicités dont le consentement est géré par Cookiebot (voir la politique de confidentialité)."
   },
   {
     q: 'Quel est le score de lisibilité ?',
