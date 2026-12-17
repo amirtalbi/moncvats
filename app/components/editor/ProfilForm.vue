@@ -10,7 +10,7 @@ const profil = store.cv.profil
   <section class="rounded-lg border border-gray-200 bg-white p-4">
     <h2 class="mb-3 font-semibold">1. Informations personnelles</h2>
     <div class="grid gap-3 sm:grid-cols-2">
-      <Field v-model="profil.prenom" label="Prénom" placeholder="Amir" />
+      <Field v-model="profil.prenom" label="Prénom" placeholder="Amine" />
       <Field v-model="profil.nom" label="Nom" placeholder="Benali" />
       <Field v-model="profil.titre" label="Titre du CV" placeholder="Développeur Fullstack" />
       <Field v-model="profil.email" label="Email" type="email" placeholder="prenom.nom@example.com" />

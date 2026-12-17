@@ -25,10 +25,10 @@ export function sampleCv(): CvData {
   return {
     version: 1,
     profil: {
-      prenom: 'Amir',
+      prenom: 'Amine',
       nom: 'Benali',
       titre: 'Développeur Fullstack',
-      email: 'amir.benali@example.com',
+      email: 'Amine.benali@example.com',
       telephone: '06 12 34 56 78',
       ville: 'Lyon',
       texte:

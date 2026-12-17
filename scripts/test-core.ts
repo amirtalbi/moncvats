@@ -32,7 +32,7 @@ check('formatPeriode complète', formatPeriode('2017-09', '2019-06') === '09/201
 // --- Texte / slug ---
 check('normalize accents', normalize('Développeur Fullstack') === 'developpeur fullstack')
 check('slugify', slugify('Chef de Projet Web') === 'chef-de-projet-web')
-check('pdfFilename', pdfFilename('Amir', 'Benali', 'Développeur Fullstack') === 'amir-benali-developpeur-fullstack.pdf')
+check('pdfFilename', pdfFilename('Amine', 'Benali', 'Développeur Fullstack') === 'Amine-benali-developpeur-fullstack.pdf')
 check('splitTags', splitTags('NestJS, Backend, API').join(',') === 'nestjs,backend,api')
 
 // --- F2 : analyse d'offre ---
@@ -70,7 +70,7 @@ const selection: SelectionOffre = {
 const result = buildCvPdf(cv, selection)
 check('PDF : 1 page pour profil < 10 ans (CA3)', result.pages === 1, `pages=${result.pages}`)
 check('PDF : pas de dépassement', result.overflow === false)
-check('PDF : nom de fichier', result.filename === 'amir-benali-developpeur-fullstack.pdf', result.filename)
+check('PDF : nom de fichier', result.filename === 'Amine-benali-developpeur-fullstack.pdf', result.filename)
 const buffer = Buffer.from(result.doc.output('arraybuffer'))
 check('PDF : taille cohérente', buffer.length > 2000, `taille=${buffer.length}`)
 check('PDF : en-tête %PDF', buffer.subarray(0, 5).toString() === '%PDF-')
