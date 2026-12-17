@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const BASE = process.env.SITE_URL || 'https://cv-ats.example.com'
+const BASE = process.env.SITE_URL || 'https://mon-cv-ats.fr'
 
 const METIER_SLUGS = [
   'developpeur-backend',

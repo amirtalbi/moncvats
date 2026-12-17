@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8">
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://cv-ats.example.com/</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://cv-ats.example.com/modele-cv-ats</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cv-ats.example.com/cv-ats-developpeur</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cv-ats.example.com/cv-ats-developpeur-backend</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cv-ats.example.com/cv-ats-developpeur-frontend</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cv-ats.example.com/cv-ats-developpeur-fullstack</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cv-ats.example.com/cv-ats-data-analyst</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cv-ats.example.com/cv-ats-devops</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cv-ats.example.com/cv-ats-chef-projet</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cv-ats.example.com/cv-ats-product-manager</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cv-ats.example.com/cv-ats-qa-testeur</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cv-ats.example.com/mentions-legales</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cv-ats.example.com/confidentialite</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mon-cv-ats.fr/</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://mon-cv-ats.fr/modele-cv-ats</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mon-cv-ats.fr/cv-ats-developpeur</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mon-cv-ats.fr/cv-ats-developpeur-backend</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mon-cv-ats.fr/cv-ats-developpeur-frontend</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mon-cv-ats.fr/cv-ats-developpeur-fullstack</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mon-cv-ats.fr/cv-ats-data-analyst</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mon-cv-ats.fr/cv-ats-devops</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mon-cv-ats.fr/cv-ats-chef-projet</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mon-cv-ats.fr/cv-ats-product-manager</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mon-cv-ats.fr/cv-ats-qa-testeur</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mon-cv-ats.fr/mentions-legales</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mon-cv-ats.fr/confidentialite</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

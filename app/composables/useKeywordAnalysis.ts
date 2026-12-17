@@ -65,19 +65,21 @@ export function analyzeOffer(offerText: string, cv: CvData): KeywordAnalysis {
   const baseTags = collectBaseTags(cv)
   const offerKeywords: OfferKeyword[] = []
 
+  // Bord : debut/espace avant, pas de caractere alphanumerique apres
+  // (gere la ponctuation : "TypeScript." -> detecte).
+  const boundary = (term: string) => new RegExp(`(^| )${escapeRegExp(term)}(?![a-z0-9])`)
+
   for (const keyword of KEYWORD_VOCABULARY) {
     const normalized = normalize(keyword)
     if (!normalized) continue
-    const pattern = new RegExp(`(^| )${escapeRegExp(normalized)}( |$)`)
-    if (pattern.test(text)) {
+    if (boundary(normalized).test(text)) {
       offerKeywords.push({ mot: keyword, couvert: isCovered(keyword, baseTags) })
     }
   }
 
   const baseOnlyKeywords = [...baseTags].filter((tag) => {
     if (!tag || tag.length < 2) return false
-    const pattern = new RegExp(`(^| )${escapeRegExp(tag)}( |$)`)
-    return !pattern.test(text)
+    return !boundary(tag).test(text)
   })
 
   const covered = offerKeywords.filter((k) => k.couvert).length

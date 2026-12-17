@@ -1,19 +1,37 @@
-# Deploiement MVP : Docker + Traefik sur VPS OVH (CdC §5).
+# Deploiement MVP : Docker + Traefik (infra existante, reseau infra-network).
+# La cle AdSense et le domaine sont lus depuis le fichier .env du projet
+# (charge automatiquement par docker compose) ou passes en variables.
 services:
   cv-ats:
-    build: .
+    build:
+      context: .
+      args:
+        NUXT_PUBLIC_ADSENSE_CLIENT: ${NUXT_PUBLIC_ADSENSE_CLIENT:-}
+        SITE_URL: ${SITE_URL:-https://mon-cv-ats.fr}
     container_name: cv-ats
     restart: unless-stopped
     labels:
       - traefik.enable=true
-      - traefik.docker.network=proxy
-      - traefik.http.routers.cv-ats.rule=Host(`cv-ats.example.com`)
+      - traefik.docker.network=infra-network
+      # HTTPS principal
+      - traefik.http.routers.cv-ats.rule=Host(`mon-cv-ats.fr`)
       - traefik.http.routers.cv-ats.entrypoints=websecure
-      - traefik.http.routers.cv-ats.tls.certresolver=letsencrypt
+      - traefik.http.routers.cv-ats.tls.certresolver=le
       - traefik.http.services.cv-ats.loadbalancer.server.port=80
+      # HTTPS www
+      - traefik.http.routers.cv-ats-www.rule=Host(`www.mon-cv-ats.fr`)
+      - traefik.http.routers.cv-ats-www.entrypoints=websecure
+      - traefik.http.routers.cv-ats-www.tls.certresolver=le
+      - traefik.http.routers.cv-ats-www.service=cv-ats
+      # HTTP -> HTTPS (permanent)
+      - traefik.http.middlewares.cv-ats-redirect.redirectscheme.scheme=https
+      - traefik.http.middlewares.cv-ats-redirect.redirectscheme.permanent=true
+      - traefik.http.routers.cv-ats-http.rule=Host(`mon-cv-ats.fr`) || Host(`www.mon-cv-ats.fr`)
+      - traefik.http.routers.cv-ats-http.entrypoints=web
+      - traefik.http.routers.cv-ats-http.middlewares=cv-ats-redirect
     networks:
-      - proxy
+      - infra-network
 
 networks:
-  proxy:
+  infra-network:
     external: true

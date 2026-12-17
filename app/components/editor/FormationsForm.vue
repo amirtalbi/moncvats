@@ -11,7 +11,7 @@ const store = useCvStore()
       <h2 class="font-semibold">3. Formations</h2>
       <button
         type="button"
-        class="rounded bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-700"
+        class="rounded bg-emerald-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-800"
         @click="store.addFormation()"
       >
         + Ajouter

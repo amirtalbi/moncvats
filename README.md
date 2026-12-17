@@ -21,6 +21,12 @@ Aucun compte, aucune donnée serveur — tout est stocké dans le navigateur (lo
 Une seule colonne, pas d'images/icônes/graphiques, coordonnées dans le corps,
 titres de sections standards, dates `MM/AAAA`, puces simples, PDF au texte réel.
 
+## Publicités (AdSense)
+
+Emplacements sur les pages SEO uniquement, jamais dans l'éditeur. Sans
+`NUXT_PUBLIC_ADSENSE_CLIENT` au build, rien n'est émis. Bandeau de consentement minimal
+(à remplacer par un CMP certifié en production). Voir `docs/adsense.md`.
+
 ## Développement
 
 ```bash
@@ -40,13 +46,23 @@ de page (base conservée), export/import JSON. CA6 : Lighthouse sur les pages in
 CA7 : vérifier dans l'onglet Réseau qu'aucune requête de données n'est faite pour l'éditeur.
 CA8 : pages `/mentions-legales` et `/confidentialite`.
 
+### Tests automatisés du noyau
+
+```bash
+npx tsx scripts/test-core.ts    # dates, slugs, mots-clés, PDF (1 page, nom de fichier)
+npx tsx scripts/test-store.ts   # store Pinia : export/import JSON, sélection, reset
+```
+
+Les rapports Lighthouse sont générés dans `scripts/lighthouse/` via le MCP
+chrome-devtools (`lighthouse_audit`).
+
 ## Déploiement (Docker + Traefik)
 
 ```bash
-SITE_URL=https://votre-domaine.fr node scripts/generate-sitemap.mjs
 docker compose up -d --build
 ```
 
-Adapter `cv-ats.example.com` dans `docker-compose.yml`, `nuxt.config.ts`,
-`public/robots.txt` et le sitemap. Analytics : brancher Plausible/Umami (sans cookies)
-avant le footer si besoin.
+Le domaine `mon-cv-ats.fr` est déjà configuré (`docker-compose.yml`, `robots.txt`,
+sitemap généré au prebuild via `scripts/generate-sitemap.mjs`). En cas de changement
+de domaine, remplacer cette valeur aux trois endroits et passer `SITE_URL` au build
+Docker. Analytics : brancher Plausible/Umami (sans cookies) si besoin.

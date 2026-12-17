@@ -40,6 +40,12 @@ const faqJsonLd = JSON.stringify({
     acceptedAnswer: { '@type': 'Answer', text: f.a }
   }))
 })
+
+// JSON-LD FAQ via l'API head de Nuxt : une balise <script> dans un template
+// Vue est refusee par le compilateur ("tags with side effect ignored").
+useHead({
+  script: [{ type: 'application/ld+json', innerHTML: faqJsonLd }]
+})
 </script>
 
 <template>
@@ -48,7 +54,7 @@ const faqJsonLd = JSON.stringify({
     <section class="bg-white">
       <div class="mx-auto max-w-4xl px-4 py-16 text-center">
         <h1 class="text-3xl font-bold leading-tight sm:text-4xl">
-          Générateur de CV <span class="text-emerald-600">ATS</span> gratuit
+          Générateur de CV <span class="text-emerald-700">ATS</span> gratuit
         </h1>
         <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
           Saisissez votre base une seule fois, adaptez-la à chaque offre d'emploi,
@@ -58,7 +64,7 @@ const faqJsonLd = JSON.stringify({
         <div class="mt-8 flex justify-center gap-3">
           <NuxtLink
             to="/editeur"
-            class="rounded-md bg-emerald-600 px-6 py-3 font-semibold text-white hover:bg-emerald-700"
+            class="rounded-md bg-emerald-700 px-6 py-3 font-semibold text-white hover:bg-emerald-800"
           >
             Créer mon CV
           </NuxtLink>
@@ -99,6 +105,9 @@ const faqJsonLd = JSON.stringify({
       </div>
     </section>
 
+    <!-- Publicite : pages SEO uniquement (CdC §10), jamais dans l'editeur -->
+    <AdSlot slot="0000000001" format="horizontal" />
+
     <!-- Fonctionnement -->
     <section class="bg-white">
       <div class="mx-auto max-w-4xl px-4 py-12">
@@ -126,8 +135,6 @@ const faqJsonLd = JSON.stringify({
         </details>
       </div>
 
-      <!-- Donnees structurees FAQPage (SEO) -->
-      <script type="application/ld+json">{{ faqJsonLd }}</script>
     </section>
   </div>
 </template>

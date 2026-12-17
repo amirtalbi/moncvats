@@ -8,6 +8,8 @@ export function normalize(text: string): string {
   return text
     .toLowerCase()
     .normalize('NFD')
+    // Supprime les marks combinants (accents) sans les transformer en espace.
+    .replace(/\p{Mark}+/gu, '')
     .replace(/[^a-z0-9+#./-]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()

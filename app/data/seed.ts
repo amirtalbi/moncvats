@@ -32,7 +32,7 @@ export function sampleCv(): CvData {
       telephone: '06 12 34 56 78',
       ville: 'Lyon',
       texte:
-        'Développeur fullstack avec 6 ans d experience sur des applications web SaaS. Specialise en TypeScript, React et Node.js, j aime les produits utilitaires, le code testé et les equipes autonomes.',
+        "Développeur fullstack avec 6 ans d'expérience sur des applications web SaaS. Spécialisé en TypeScript, React et Node.js, j'aime les produits utilitaires, le code testé et les équipes autonomes.",
       liens: [
         { label: 'GitHub', url: 'https://github.com/example' },
         { label: 'LinkedIn', url: 'https://www.linkedin.com/in/example' }
@@ -48,12 +48,12 @@ export function sampleCv(): CvData {
         missions: [
           {
             id: 'm-1',
-            texte: 'Conception et developpement d un portail React/TypeScript utilise par 40 000 utilisateurs mensuels',
+            texte: 'Conception et développement d’un portail React/TypeScript utilisé par 40 000 utilisateurs mensuels',
             tags: ['react', 'typescript']
           },
           {
             id: 'm-2',
-            texte: 'API Node.js/Express avec authentification JWT, tests Jest et deploiement continu GitLab CI',
+            texte: 'API Node.js/Express avec authentification JWT, tests Jest et déploiement continu GitLab CI',
             tags: ['node.js', 'express', 'jest', 'gitlab ci']
           },
           {
@@ -73,12 +73,12 @@ export function sampleCv(): CvData {
         missions: [
           {
             id: 'm-4',
-            texte: 'Developpement de sites et applications PHP/Symfony pour 15 clients PME',
+            texte: 'Développement de sites et applications PHP/Symfony pour 15 clients PME',
             tags: ['php', 'symfony']
           },
           {
             id: 'm-5',
-            texte: 'Integration HTML/CSS responsive et accessibilite WCAG 2.1',
+            texte: 'Intégration HTML/CSS responsive et accessibilité WCAG 2.1',
             tags: ['html', 'css', 'accessibilite']
           }
         ],
@@ -88,8 +88,8 @@ export function sampleCv(): CvData {
     formations: [
       {
         id: 'form-1',
-        etablissement: 'Universite Claude-Bernard Lyon 1',
-        diplome: 'Master Informatique — genie logicielle',
+        etablissement: 'Université Claude-Bernard Lyon 1',
+        diplome: 'Master Informatique — génie logicielle',
         debut: '2017-09',
         fin: '2019-06'
       }
@@ -105,7 +105,7 @@ export function sampleCv(): CvData {
       { id: 'c-8', nom: 'Docker', categorie: 'Outils', tags: ['docker'] },
       { id: 'c-9', nom: 'Kubernetes', categorie: 'Outils', tags: ['kubernetes', 'k8s'] },
       { id: 'c-10', nom: 'GitLab CI', categorie: 'Outils', tags: ['gitlab ci', 'ci/cd'] },
-      { id: 'c-11', nom: 'PostgreSQL', categorie: 'Bases de donnees', tags: ['postgresql', 'postgres'] },
+      { id: 'c-11', nom: 'PostgreSQL', categorie: 'Bases de données', tags: ['postgresql', 'postgres'] },
       { id: 'c-12', nom: 'Anglais courant', categorie: 'Langues', tags: ['anglais'] }
     ]
   }

@@ -77,7 +77,9 @@ export const useCvStore = defineStore('cv', {
       } catch {
         // localStorage indisponible ou corrompu : on repart de la base vide.
       }
-      this.syncSelection()
+      // Pas de syncSelection() ici : la selection persistee (exclusions
+      // utilisateur) doit survivre au rechargement (CA4). Les nouveaux
+      // elements sont ajoutes a la selection par les actions add*.
       this.ready = true
     },
 

@@ -53,6 +53,8 @@ const selection: SelectionOffre = {
         </li>
       </ul>
 
+      <AdSlot slot="0000000004" format="horizontal" />
+
       <h2 class="mt-8 text-xl font-bold">Exemple de structure ATS</h2>
       <p class="mt-2 text-gray-700">
         Reprenez cette structure dans l'éditeur : saisissez votre base une fois, puis adaptez-la
@@ -65,7 +67,7 @@ const selection: SelectionOffre = {
       <div class="mt-8 rounded-lg border border-emerald-200 bg-emerald-50 p-4">
         <NuxtLink
           to="/editeur"
-          class="inline-block rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+          class="inline-block rounded-md bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
         >
           Créer mon CV ATS gratuit
         </NuxtLink>
@@ -76,7 +78,7 @@ const selection: SelectionOffre = {
       <h1 class="text-2xl font-bold">Métier introuvable</h1>
       <p class="mt-2 text-gray-600">
         Cette page métier n'existe pas encore.
-        <NuxtLink to="/" class="text-emerald-600 font-semibold hover:underline">
+        <NuxtLink to="/" class="text-emerald-700 font-semibold hover:underline">
           Retour à l'accueil
         </NuxtLink>.
       </p>

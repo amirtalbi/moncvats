@@ -61,7 +61,7 @@ function reset() {
     <div class="mt-3 flex flex-wrap gap-2">
       <button
         type="button"
-        class="rounded bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+        class="rounded bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
         @click="exportPdf"
       >
         Exporter le PDF
@@ -92,7 +92,7 @@ function reset() {
         class="rounded border border-red-200 px-3 py-2 text-sm text-red-600 hover:bg-red-50"
         @click="reset"
       >
-        Reinitialiser
+        Réinitialiser
       </button>
     </div>
 

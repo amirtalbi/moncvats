@@ -4,3 +4,8 @@ node_modules/
 dist/
 .env
 *.log
+
+# Artefacts de test / build (non versionnés)
+scripts/cv-test.pdf
+scripts/lighthouse/
+scripts/screenshot-*.png

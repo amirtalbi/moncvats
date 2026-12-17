@@ -44,6 +44,8 @@ const TIPS = [
       <li v-for="tip in TIPS" :key="tip">{{ tip }}</li>
     </ul>
 
+    <AdSlot slot="0000000003" format="horizontal" />
+
     <h2 class="mt-8 text-xl font-bold">Exemple de CV développeur</h2>
     <div class="mt-4">
       <CvPreview :cv="cv" :selection="selection" />
@@ -55,7 +57,7 @@ const TIPS = [
       </p>
       <NuxtLink
         to="/editeur"
-        class="mt-2 inline-block rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+        class="mt-2 inline-block rounded-md bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
       >
         Ouvrir l'éditeur gratuit
       </NuxtLink>

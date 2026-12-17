@@ -47,10 +47,12 @@ const RULES = [
       <li v-for="rule in RULES" :key="rule">{{ rule }}</li>
     </ol>
 
+    <AdSlot slot="0000000002" format="horizontal" />
+
     <h2 class="mt-8 text-xl font-bold">Exemple de CV ATS</h2>
     <p class="mt-2 text-gray-700">
       Exemple de développeur fullstack — la même mise en page que notre
-      <NuxtLink to="/editeur" class="text-emerald-600 font-semibold hover:underline">éditeur gratuit</NuxtLink>.
+      <NuxtLink to="/editeur" class="text-emerald-700 font-semibold hover:underline">éditeur gratuit</NuxtLink>.
     </p>
     <div class="mt-4">
       <CvPreview :cv="cv" :selection="selection" />
@@ -59,10 +61,10 @@ const RULES = [
     <h2 class="mt-8 text-xl font-bold">Variante par métier</h2>
     <p class="mt-2 text-gray-700">
       Adaptez le contenu à votre métier :
-      <NuxtLink to="/cv-ats-developpeur" class="text-emerald-600 font-semibold hover:underline">CV ATS développeur</NuxtLink>,
-      <NuxtLink to="/cv-ats-data-analyst" class="text-emerald-600 font-semibold hover:underline">data analyst</NuxtLink>,
-      <NuxtLink to="/cv-ats-devops" class="text-emerald-600 font-semibold hover:underline">DevOps</NuxtLink>,
-      <NuxtLink to="/cv-ats-chef-projet" class="text-emerald-600 font-semibold hover:underline">chef de projet</NuxtLink>.
+      <NuxtLink to="/cv-ats-developpeur" class="text-emerald-700 font-semibold hover:underline">CV ATS développeur</NuxtLink>,
+      <NuxtLink to="/cv-ats-data-analyst" class="text-emerald-700 font-semibold hover:underline">data analyst</NuxtLink>,
+      <NuxtLink to="/cv-ats-devops" class="text-emerald-700 font-semibold hover:underline">DevOps</NuxtLink>,
+      <NuxtLink to="/cv-ats-chef-projet" class="text-emerald-700 font-semibold hover:underline">chef de projet</NuxtLink>.
     </p>
   </div>
 </template>
