@@ -29,6 +29,9 @@ NUXT_PUBLIC_UMAMI_SCRIPT_URL=https://jefe-umami-trafic.mon-cv-ats.fr/script.js
 # UUID du site dans Umami : à remplir après la création du site dans le
 # tableau de bord (voir §5). Vide = aucun tracker émis.
 NUXT_PUBLIC_UMAMI_WEBSITE_ID=
+# Identifiant du compte Cookiebot (data-cbid) : bandeau de consentement certifié.
+# Le récupérer sur cookiebot.com (voir docs/adsense.md §5). Vide = aucun bandeau.
+NUXT_PUBLIC_COOKIEBOT_ID=bdcebb15-fcec-4ac1-9c29-fadef19d394f
 # Secrets analytics : générer avec openssl rand -hex 32 / openssl rand -hex 16
 UMAMI_APP_SECRET=REMPLACER-par-openssl-rand-hex-32
 UMAMI_DB_PASSWORD=REMPLACER-par-openssl-rand-hex-16
@@ -51,7 +54,11 @@ Vérifier : `curl -I https://mon-cv-ats.fr` puis le dashboard Traefik
 - [ ] `https://domaine/sitemap.xml` et `/robots.txt` accessibles, domaine correct.
 - [ ] Pages SEO indexables testées une par une (`/`, `/modele-cv-ats`, `/cv-ats-*`).
 - [ ] `/editeur` renvoie bien `noindex, nofollow` (vérifiable dans le head).
-- [ ] Consentement : bandeau affiché, choix stocké, pubs uniquement après acceptation.
+- [ ] Consentement : bandeau **Cookiebot** (Accept/Decline) affiché, choix stocké ;
+      pubs affichées dans les deux cas, personnalisation selon le choix
+      (Consent Mode — voir docs/adsense.md §5).
+- [ ] Cookiebot → « Intégrations → Google » : transmission du consentement (Consent
+      Mode) activée pour AdSense ; `NUXT_PUBLIC_COOKIEBOT_ID` renseigné.
 - [ ] AdSense → « Paramètres → Validation du site » : soumettre le site
       (contenu + trafic minimum avant soumission, voir docs/adsense.md).
 - [ ] Une fois les blocs AdSense créés : remplacer les slots placeholder

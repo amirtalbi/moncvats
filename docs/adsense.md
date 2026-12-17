@@ -43,21 +43,40 @@ Remplacer chaque `slot="000000000X"` par le slot id réel du bloc AdSense.
   (exigence du CdC §10 et bonne pratique de conversion).
 - Pas de publicité au-dessus du contenu principal ni en trop grand nombre :
   un emplacement par page suffit au MVP.
-- Le bandeau de consentement (`AdConsentBar`) doit rester visible tant que le choix
-  n'est pas fait ; le script n'est chargé qu'après acceptance.
+- Le consentement est géré par **Cookiebot** (CMP certifié, voir §5) : son bandeau
+  Accept/Decline s'affiche tant que le choix n'est pas fait. Le script AdSense est
+  chargé dans tous les cas ; Cookiebot décide de son exécution et de la
+  personnalisation des annonces.
 
-## 5. Consentement / RGPD (important)
+## 5. Consentement / RGPD — Cookiebot (CMP certifié)
 
-Le bandeau minimal livré ici stocke le choix dans le localStorage. Pour la production
-dans l'Union européenne, AdSense exige un **CMP certifié** (ex. Google Consent Mode via
-Ranking/Iubenda, Criteo, Cookiebot…) qui :
+Le consentement est géré par **Cookiebot**, un CMP certifié (IAB TCF / politique UE
+de Google). Son script est injecté au chargement par `app/plugins/cookiebot.client.ts`
+avec l'identifiant du compte (`NUXT_PUBLIC_COOKIEBOT_ID`, attribut `data-cbid`) et
+`data-blockingmode="auto"`.
 
-- bloque le script AdSense tant que le consentement n'est pas donné ;
-- transmet le état de consentement via `gtag`/Consent Mode ;
-- documente les finalités dans la politique de confidentialité.
+- Cookiebot affiche son **bandeau Accept/Decline** (2 choix), stocke le consentement
+  et **transmet l'état à Google via le Consent Mode v2** (intégration Google à activer
+  dans le tableau de bord Cookiebot).
+- **Accepté** : `ad_storage`/`ad_personalization` = `granted` → AdSense dépose des
+  cookies et personnalise les annonces.
+- **Refusé (Decline)** : `ad_storage`/`ad_personalization` = `denied` → Google sert des
+  **pubs non personnalisées** (contextuelles, IP tronquées). Selon le blocage
+  Cookiebot (`blockingmode="auto"`), il peut aussi ne pas charger AdSense du tout —
+  à vérifier dans le tableau de bord (catégorie du script publicitaire).
+- **Aucun choix** : consentement par défaut `denied` → comportement limité.
 
-Quand vous branchez un CMP : remplacer `AdConsentBar.vue` par le bandeau du CMP et
-appeler `loadAdSenseScript()` uniquement via son callback de consentement.
+### Mise en place
+
+1. Compte sur cookiebot.com (offre gratuite) → ajouter le domaine `mon-cv-ats.fr` →
+   récupérer le **CookieID** (`data-cbid`).
+2. `NUXT_PUBLIC_COOKIEBOT_ID=<cookieid>` dans `.env` (voir `.env.example`).
+3. Cookiebot → **Intégrations → Google** : activer la transmission du consentement
+   (Consent Mode) pour AdSense.
+4. Bandeau en **Accept/Decline** (2 options) — correspond au choix tout-ou-rien.
+
+> Le bandeau maison précédent (`AdConsentBar` + Consent Mode manuel + tag Google) a
+> été retiré : Cookiebot le remplace (bandeau certifié + signal Consent Mode).
 
 ## 6. ads.txt
 
@@ -104,6 +123,10 @@ Voir `DEPLOY.md` pour la procédure complète.
 NUXT_PUBLIC_ADSENSE_CLIENT=ca-pub-0000000000000000 npm run dev
 ```
 
-Le bandeau apparaît, « Accepter » charge le script et affiche les `<ins>` ;
-« Refuser » ne charge rien. Avec un slot id invalide, AdSense n'affiche pas d'annonce
-(marqueur d'espace réservé) — normal tant que les blocs ne sont pas créés côté Google.
+Avec `NUXT_PUBLIC_COOKIEBOT_ID` renseigné, le bandeau Cookiebot (Accept/Decline)
+apparaît. Le script AdSense est chargé dans les deux cas ; le choix Cookiebot pilote
+la personnalisation (Consent Mode). Avec un slot id invalide, AdSense n'affiche pas
+d'annonce (marqueur d'espace réservé) — normal tant que les blocs ne sont pas créés
+côté Google. Pour vérifier : l'onglet Network (`consent.cookiebot.com`,
+`pagead2.googlesyndication.com`) ou **Tag Assistant** ; le tableau de bord Cookiebot
+affiche aussi l'état de consentement.

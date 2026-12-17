@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted } from 'vue'
-import { adSenseClient, getConsent, loadAdSenseScript } from '~/composables/useAdSense'
+import { onMounted } from 'vue'
+import { adSenseClient, loadAdSenseScript } from '~/composables/useAdSense'
 
 const adClient = adSenseClient()
 
@@ -15,23 +15,15 @@ function toggleTheme() {
   isDark.value = dark
 }
 
-// Charge le script AdSense uniquement si configure + consentement accorde.
+// Charge le script AdSense dans tous les cas ; le consentement (bandeau +
+// personnalisation) est gere par Cookiebot (CMP certifie).
 function syncAdsScript() {
-  if (adClient && getConsent() === 'granted') loadAdSenseScript(adClient)
-}
-
-function onConsentChange() {
-  syncAdsScript()
+  if (adClient) loadAdSenseScript(adClient)
 }
 
 onMounted(() => {
   isDark.value = document.documentElement.classList.contains('dark')
   syncAdsScript()
-  window.addEventListener('adsense:consent', onConsentChange)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('adsense:consent', onConsentChange)
 })
 </script>
 
@@ -62,8 +54,6 @@ onUnmounted(() => {
     <main class="flex-1">
       <slot />
     </main>
-
-    <AdConsentBar />
 
     <footer class="no-print rule bg-white">
       <div class="mx-auto max-w-6xl px-4 py-6">

@@ -9,6 +9,7 @@ services:
         NUXT_PUBLIC_ADSENSE_CLIENT: ${NUXT_PUBLIC_ADSENSE_CLIENT:-}
         NUXT_PUBLIC_UMAMI_SCRIPT_URL: ${NUXT_PUBLIC_UMAMI_SCRIPT_URL:-}
         NUXT_PUBLIC_UMAMI_WEBSITE_ID: ${NUXT_PUBLIC_UMAMI_WEBSITE_ID:-}
+        NUXT_PUBLIC_COOKIEBOT_ID: ${NUXT_PUBLIC_COOKIEBOT_ID:-}
         SITE_URL: ${SITE_URL:-https://mon-cv-ats.fr}
     container_name: cv-ats
     restart: unless-stopped

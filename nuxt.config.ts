@@ -72,11 +72,16 @@ export default defineNuxtConfig({
   // affiché dans le tableau de bord), lus au build depuis NUXT_PUBLIC_UMAMI_SCRIPT_URL
   // et NUXT_PUBLIC_UMAMI_WEBSITE_ID (.env). Sans ces deux valeurs, aucun script
   // n'est émis.
+  //
+  // Cookiebot (CMP certifie) : identifiant du compte (data-cbid), lu au build
+  // depuis NUXT_PUBLIC_COOKIEBOT_ID (.env). Sans valeur, aucun bandeau de
+  // consentement n'est emis — voir docs/adsense.md §5.
   runtimeConfig: {
     public: {
       adSenseClient: process.env.NUXT_PUBLIC_ADSENSE_CLIENT ?? '',
       umamiScriptUrl: process.env.NUXT_PUBLIC_UMAMI_SCRIPT_URL ?? '',
-      umamiWebsiteId: process.env.NUXT_PUBLIC_UMAMI_WEBSITE_ID ?? ''
+      umamiWebsiteId: process.env.NUXT_PUBLIC_UMAMI_WEBSITE_ID ?? '',
+      cookiebotId: process.env.NUXT_PUBLIC_COOKIEBOT_ID ?? ''
     }
   }
 })

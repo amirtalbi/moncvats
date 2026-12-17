@@ -42,9 +42,20 @@ useSeoMeta({
 
     <h2 class="mt-6 text-xl font-bold">Publicité</h2>
     <p class="mt-2 text-gray-700">
-      La version gratuite peut afficher des publicités sur les pages de présentation uniquement,
-      jamais dans l'éditeur. Aucun contenu de votre CV n'est partagé.
+      La version gratuite affiche des publicités (Google AdSense) sur les pages de
+      présentation uniquement, jamais dans l'éditeur. Aucun contenu de votre CV n'est
+      partagé avec les annonceurs.
     </p>
+    <ul class="mt-2 list-disc space-y-1 pl-5 text-gray-700">
+      <li>Le consentement est géré par <strong>Cookiebot</strong> (CMP certifié), avec un
+        bandeau <strong>Accepter / Refuser</strong>. Les publicités sont affichées dans
+        tous les cas ; votre choix définit leur personnalisation.</li>
+      <li><strong>Refuser</strong> : publicités <strong>non personnalisées</strong>
+        (contextuelles, sans profilage, adresse IP tronquée par Google).</li>
+      <li><strong>Accepter</strong> : Google AdSense peut déposer des cookies et utiliser
+        vos données de navigation pour personnaliser les annonces.</li>
+      <li>Votre choix est conservé dans votre navigateur.</li>
+    </ul>
 
     <h2 class="mt-6 text-xl font-bold">Contact</h2>
     <p class="mt-2 text-gray-700">

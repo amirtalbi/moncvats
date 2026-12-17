@@ -18,6 +18,10 @@ ENV NUXT_PUBLIC_UMAMI_SCRIPT_URL=$NUXT_PUBLIC_UMAMI_SCRIPT_URL
 # creation du site — voir DEPLOY.md §5). Sans valeur, le tracker n'est pas emis.
 ARG NUXT_PUBLIC_UMAMI_WEBSITE_ID=""
 ENV NUXT_PUBLIC_UMAMI_WEBSITE_ID=$NUXT_PUBLIC_UMAMI_WEBSITE_ID
+# Identifiant du compte Cookiebot (data-cbid) pour le bandeau de consentement
+# certifie. Sans valeur, aucun bandeau n'est emis — voir docs/adsense.md §5.
+ARG NUXT_PUBLIC_COOKIEBOT_ID=""
+ENV NUXT_PUBLIC_COOKIEBOT_ID=$NUXT_PUBLIC_COOKIEBOT_ID
 COPY package.json package-lock.json* ./
 RUN npm ci --no-audit --no-fund
 COPY . .
