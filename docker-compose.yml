@@ -1,12 +1,13 @@
 # Deploiement MVP : Docker + Traefik (infra existante, reseau infra-network).
-# La cle AdSense et le domaine sont lus depuis le fichier .env du projet
-# (charge automatiquement par docker compose) ou passes en variables.
+# La cle AdSense, le domaine et l'analytics sont lus depuis le fichier .env du
+# projet (charge automatiquement par docker compose) ou passes en variables.
 services:
   cv-ats:
     build:
       context: .
       args:
         NUXT_PUBLIC_ADSENSE_CLIENT: ${NUXT_PUBLIC_ADSENSE_CLIENT:-}
+        NUXT_PUBLIC_UMAMI_SCRIPT_URL: ${NUXT_PUBLIC_UMAMI_SCRIPT_URL:-}
         SITE_URL: ${SITE_URL:-https://mon-cv-ats.fr}
     container_name: cv-ats
     restart: unless-stopped
@@ -32,6 +33,69 @@ services:
     networks:
       - infra-network
 
+  # --- Analytics : Umami auto-heberge (tableau de bord privé) ---
+  # Sous-domaine dedicate jefe-umami-trafic.mon-cv-ats.fr, non indexe
+  # (X-Robots-Tag noindex) et non lie au site (absent du sitemap/robots.txt).
+  # Aucun cookie, aucune IP stockee : mesure d'audience anonyme (CNIL).
+  umami:
+    image: umamisoftware/umami:3.5.1
+    container_name: cv-ats-umami
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://umami:${UMAMI_DB_PASSWORD:?Definir UMAMI_DB_PASSWORD dans .env}@umami-db:5432/umami
+      # Generer avec : openssl rand -hex 32
+      APP_SECRET: ${UMAMI_APP_SECRET:?Definir UMAMI_APP_SECRET dans .env}
+      # Ne rien envoyer aux serveurs Umami (mesure d'audience 100 % locale).
+      DISABLE_TELEMETRY: "true"
+      # IP client derriere Traefik (geolocalisation pays + filtrage bots).
+      TRUSTED_PROXIES: private
+    depends_on:
+      umami-db:
+        condition: service_healthy
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=infra-network
+      # HTTPS du sous-domaine analytics
+      - traefik.http.routers.umami.rule=Host(`jefe-umami-trafic.mon-cv-ats.fr`)
+      - traefik.http.routers.umami.entrypoints=websecure
+      - traefik.http.routers.umami.tls.certresolver=le
+      - traefik.http.routers.umami.middlewares=umami-noindex
+      - traefik.http.services.umami.loadbalancer.server.port=3000
+      # Tableau de bord prive : jamais indexe par les moteurs.
+      - traefik.http.middlewares.umami-noindex.headers.customresponseheaders.X-Robots-Tag=noindex, nofollow
+      # HTTP -> HTTPS (permanent)
+      - traefik.http.routers.umami-http.rule=Host(`jefe-umami-trafic.mon-cv-ats.fr`)
+      - traefik.http.routers.umami-http.entrypoints=web
+      - traefik.http.routers.umami-http.middlewares=umami-redirect
+      - traefik.http.middlewares.umami-redirect.redirectscheme.scheme=https
+      - traefik.http.middlewares.umami-redirect.redirectscheme.permanent=true
+    networks:
+      - infra-network
+      - umami-internal
+
+  # Base de donnees d'Umami : jamais exposee (reseau interne uniquement).
+  umami-db:
+    image: postgres:16-alpine
+    container_name: cv-ats-umami-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: umami
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: ${UMAMI_DB_PASSWORD:?Definir UMAMI_DB_PASSWORD dans .env}
+    volumes:
+      - umami-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U umami -d umami"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - umami-internal
+
+volumes:
+  umami-db-data:
+
 networks:
   infra-network:
     external: true
+  umami-internal:

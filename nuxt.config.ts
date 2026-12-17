@@ -67,9 +67,15 @@ export default defineNuxtConfig({
   // Clé éditeur AdSense, lue au build depuis NUXT_PUBLIC_ADSENSE_CLIENT (.env).
   // La clé éditeur n'est pas secrète (elle est de toute façon presente dans le
   // code source des pages). Sans valeur, aucun markup publicitaire n'est émis.
+  //
+  // Analytics Umami auto-hébergée : URL du tracker lue au build depuis
+  // NUXT_PUBLIC_UMAMI_SCRIPT_URL (.env). Sans valeur, aucun script n'est émis.
+  // siteUrl sert au data-domain du tracker (regroupe apex + www).
   runtimeConfig: {
     public: {
-      adSenseClient: process.env.NUXT_PUBLIC_ADSENSE_CLIENT ?? ''
+      adSenseClient: process.env.NUXT_PUBLIC_ADSENSE_CLIENT ?? '',
+      umamiScriptUrl: process.env.NUXT_PUBLIC_UMAMI_SCRIPT_URL ?? '',
+      siteUrl: process.env.SITE_URL ?? ''
     }
   }
 })

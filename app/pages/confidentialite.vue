@@ -11,8 +11,8 @@ useSeoMeta({
 
     <h2 class="mt-6 text-xl font-bold">Aucune collecte de données personnelles</h2>
     <p class="mt-2 text-gray-700">
-      Le Générateur de CV ATS ne collecte aucune donnée personnelle : il n'y a ni compte, ni
-      base de données serveur, ni envoi de vos informations. Votre base CV (nom, coordonnées,
+      Le Générateur de CV ATS ne collecte aucune donnée personnelle : il n'y a ni compte
+      utilisateur, ni envoi de vos informations. Votre base CV (nom, coordonnées,
       expériences, compétences) est stockée <strong>uniquement dans votre navigateur</strong>
       (localStorage) sur votre propre appareil.
     </p>
@@ -24,12 +24,21 @@ useSeoMeta({
       <li>Import : le fichier JSON importé est lu localement, jamais envoyé à un serveur.</li>
     </ul>
 
-    <h2 class="mt-6 text-xl font-bold">Mesure d'audience</h2>
+    <h2 class="mt-6 text-xl font-bold">Mesure d'audience (Umami, auto-hébergé)</h2>
     <p class="mt-2 text-gray-700">
-      Si une mesure d'audience est active, elle utilise un outil sans cookies
-      (Plausible ou Umami auto-hébergé) : aucune donnée personnelle n'est collectée,
-      aucune bannière cookies n'est requise. Les statistiques sont agrégées et anonymes.
+      Le site utilise Umami, un outil de mesure d'audience <strong>auto-hébergé sur notre
+      propre serveur</strong> : aucune donnée n'est envoyée à un tiers.
     </p>
+    <ul class="mt-2 list-disc space-y-1 pl-5 text-gray-700">
+      <li><strong>Aucun cookie</strong> n'est déposé : aucune bannière cookies n'est requise.</li>
+      <li><strong>Votre adresse IP n'est pas stockée</strong> : elle sert uniquement au comptage
+        anonyme des visiteurs (pays), puis est immédiatement jetée.</li>
+      <li>Les statistiques sont <strong>agrégées et anonymes</strong> : pages consultées,
+        provenance (moteur de recherche, lien direct…), pays, appareil et navigateur.
+        L'identité d'une session est un code mathématique irréversible, jamais
+        rattachable à une personne.</li>
+      <li>Aucune donnée de votre CV n'est mesurée ni transmise.</li>
+    </ul>
 
     <h2 class="mt-6 text-xl font-bold">Publicité</h2>
     <p class="mt-2 text-gray-700">

@@ -9,6 +9,11 @@ ENV NUXT_PUBLIC_ADSENSE_CLIENT=$NUXT_PUBLIC_ADSENSE_CLIENT
 #   docker build --build-arg SITE_URL=https://votre-domaine.fr .
 ARG SITE_URL=""
 ENV SITE_URL=$SITE_URL
+# URL du tracker Umami auto-heberge (sous-domaine analytics).
+# Sans valeur, aucun script d'analyse n'est emis dans les pages statiques :
+#   docker build --build-arg NUXT_PUBLIC_UMAMI_SCRIPT_URL=https://jefe-umami-trafic.mon-cv-ats.fr/script.js .
+ARG NUXT_PUBLIC_UMAMI_SCRIPT_URL=""
+ENV NUXT_PUBLIC_UMAMI_SCRIPT_URL=$NUXT_PUBLIC_UMAMI_SCRIPT_URL
 COPY package.json package-lock.json* ./
 RUN npm ci --no-audit --no-fund
 COPY . .
