@@ -63,5 +63,61 @@ export const METIERS: Metier[] = [
     motsCles: ['Cypress', 'Playwright', 'Selenium', 'Tests', 'Recette', 'TDD'],
     conseil:
       'Précisez vos outils de test automatisé et vos campagnes de recette. Les offres QA citent souvent Cypress ou Playwright : incluez-les si vous les maîtrisez.'
+  },
+  {
+    slug: 'chauffeur-livreur',
+    nom: 'chauffeur-livreur',
+    motsCles: ['Permis B', 'CACES 3', 'Tournée', 'Préparation de commandes', 'GPS', 'Respect des délais'],
+    conseil:
+      "Indiquez votre permis, vos CACES et le type de tournée (urbaine, régionale). Les offres insistent sur la sécurité et les délais : chiffrez vos livraisons quotidiennes."
+  },
+  {
+    slug: 'aide-soignant',
+    nom: 'aide-soignant',
+    motsCles: ["Soins d'hygiène", 'Aide à la personne', 'Dossier patient', 'Protocoles de soins', 'Travail en équipe', 'Gériatrie'],
+    conseil:
+      'Précisez votre diplôme (DEAS) et les publics accompagnés (EHPAD, domicile, handicap). Les structures citent la polyvalence et le relationnel : illustrez-les par des exemples de soins.'
+  },
+  {
+    slug: 'comptable',
+    nom: 'comptable',
+    motsCles: ['Comptabilité générale', 'Révision', 'Liasse fiscale', 'Rapprochement bancaire', 'Excel', 'Gestion TVA'],
+    conseil:
+      'Nommez vos logiciels comptables (Sage, Ciel, Pennylane) et votre périmètre (fournisseurs, clients, déclarations). Chiffrez les liasses produites et les comptes tenus.'
+  },
+  {
+    slug: 'vendeur',
+    nom: 'vendeur',
+    motsCles: ['Techniques de vente', 'Merchandising', 'Encaissement', 'Relation client', 'Respect des objectifs', 'Mise en avant produits'],
+    conseil:
+      'Mettez en avant vos résultats chiffrés (CA, atteinte des objectifs, animation des stands). Le retail cite la relation client et la force de vente : donnez des exemples concrets.'
+  },
+  {
+    slug: 'infirmier',
+    nom: 'infirmier',
+    motsCles: ['Soins paramédicaux', 'Pansements', 'Administration de traitements', 'Dossier de soins', 'Stérilisation', 'Urgences'],
+    conseil:
+      "Indiquez votre spécialité et les contextes d'exercice (hospitalier, libéral, EHPAD). Les offres citent la rigueur et le suivi du dossier patient : décrivez vos protocoles et les urgences gérées."
+  },
+  {
+    slug: 'assistant-administratif',
+    nom: 'assistant administratif',
+    motsCles: ['Gestion administrative', 'Facturation', 'Traitement de dossiers', 'Agenda', 'Excel', 'Polyvalence'],
+    conseil:
+      'Détaillez vos outils (suite bureautique, ERP) et le volume de dossiers traités. Les offres administratives citent la rigueur et la polyvalence : quantifyz vos productions.'
+  },
+  {
+    slug: 'preparateur-commandes',
+    nom: 'préparateur de commandes',
+    motsCles: ['CACES', 'Préparation de commandes', 'Piste sonore', 'Transpalette', 'Cadence', 'Sécurité'],
+    conseil:
+      'Précisez vos CACES et vos outils (piste sonore, transpalette). Les offres logistiques citent la cadence et la sécurité : chiffrez vos commandes préparées par journée.'
+  },
+  {
+    slug: 'electricien',
+    nom: 'électricien',
+    motsCles: ['Lecture de plans', 'Câblage', 'Norme NF 15-100', 'Habilitation électrique', 'Dépannage', 'Mise aux normes'],
+    conseil:
+      'Mentionnez vos habilitations et la norme appliquée (NF 15-100). Les offres du bâtiment citent le dépannage et la mise aux normes : décrivez vos chantiers et vos interventions.'
   }
 ]

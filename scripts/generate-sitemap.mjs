@@ -2,29 +2,24 @@
  * Genere public/sitemap.xml a partir des pages indexables (CdC §3.2).
  * Le site est statique : pas de route serveur, on ecrit le fichier au build.
  */
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const BASE = process.env.SITE_URL || 'https://mon-cv-ats.fr'
 
-const METIER_SLUGS = [
-  'developpeur-backend',
-  'developpeur-frontend',
-  'developpeur-fullstack',
-  'data-analyst',
-  'devops',
-  'chef-projet',
-  'product-manager',
-  'qa-testeur'
-]
+// Source unique des métiers : app/data/metiers.ts (extraction des slugs, pas de duplication).
+const metiersSrc = readFileSync(join(root, 'app', 'data', 'metiers.ts'), 'utf8')
+const METIER_SLUGS = [...metiersSrc.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1])
 
 const routes = [
   '/',
   '/modele-cv-ats',
   '/cv-ats-developpeur',
   ...METIER_SLUGS.map((slug) => `/cv-ats-${slug}`),
+  '/guides/cv-ats',
+  '/guides/erreurs-cv-ats',
   '/mentions-legales',
   '/confidentialite'
 ]

@@ -121,6 +121,42 @@ useHead({
       </div>
     </section>
 
+    <!-- Guides + maillage metier (SEO interne) -->
+    <section class="bg-white">
+      <div class="mx-auto max-w-4xl px-4 py-12">
+        <h2 class="text-2xl font-bold">Guides et modèles par métier</h2>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+          <NuxtLink
+            to="/guides/cv-ats"
+            class="rounded-lg border border-gray-200 bg-white p-4 hover:border-emerald-300"
+          >
+            <h3 class="font-semibold">Qu'est-ce qu'un CV ATS ?</h3>
+            <p class="mt-1 text-sm text-gray-600">
+              Comment les ATS lisent un CV et la structure qui passe le filtrage automatique.
+            </p>
+          </NuxtLink>
+          <NuxtLink
+            to="/guides/erreurs-cv-ats"
+            class="rounded-lg border border-gray-200 bg-white p-4 hover:border-emerald-300"
+          >
+            <h3 class="font-semibold">Les 7 erreurs qui rejettent un CV</h3>
+            <p class="mt-1 text-sm text-gray-600">
+              Les pièges qui bloquent le tri automatique, et comment les corriger gratuitement.
+            </p>
+          </NuxtLink>
+        </div>
+        <p class="mt-4 text-sm text-gray-600">
+          Modèles par métier :
+          <NuxtLink to="/cv-ats-developpeur" class="text-emerald-700 font-semibold hover:underline">développeur</NuxtLink>,
+          <NuxtLink to="/cv-ats-comptable" class="text-emerald-700 font-semibold hover:underline">comptable</NuxtLink>,
+          <NuxtLink to="/cv-ats-aide-soignant" class="text-emerald-700 font-semibold hover:underline">aide-soignant</NuxtLink>,
+          <NuxtLink to="/cv-ats-chauffeur-livreur" class="text-emerald-700 font-semibold hover:underline">chauffeur-livreur</NuxtLink>,
+          <NuxtLink to="/cv-ats-vendeur" class="text-emerald-700 font-semibold hover:underline">vendeur</NuxtLink>,
+          <NuxtLink to="/cv-ats-infirmier" class="text-emerald-700 font-semibold hover:underline">infirmier</NuxtLink>…
+        </p>
+      </div>
+    </section>
+
     <!-- FAQ -->
     <section class="mx-auto max-w-4xl px-4 py-12">
       <h2 class="text-2xl font-bold">Questions fréquentes</h2>

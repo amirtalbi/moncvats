@@ -1,4 +1,5 @@
 import tailwindcss from '@tailwindcss/postcss'
+import { METIERS } from './app/data/metiers'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-17',
@@ -13,14 +14,10 @@ export default defineNuxtConfig({
         '/',
         '/modele-cv-ats',
         '/cv-ats-developpeur',
-        '/cv-ats-developpeur-backend',
-        '/cv-ats-developpeur-frontend',
-        '/cv-ats-developpeur-fullstack',
-        '/cv-ats-data-analyst',
-        '/cv-ats-devops',
-        '/cv-ats-chef-projet',
-        '/cv-ats-product-manager',
-        '/cv-ats-qa-testeur',
+        // Pages métier dérivées de la source unique (app/data/metiers.ts).
+        ...METIERS.map((m) => `/cv-ats-${m.slug}`),
+        '/guides/cv-ats',
+        '/guides/erreurs-cv-ats',
         '/mentions-legales',
         '/confidentialite'
       ]
