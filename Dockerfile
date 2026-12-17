@@ -22,6 +22,10 @@ ENV NUXT_PUBLIC_UMAMI_WEBSITE_ID=$NUXT_PUBLIC_UMAMI_WEBSITE_ID
 # certifie. Sans valeur, aucun bandeau n'est emis — voir docs/adsense.md §5.
 ARG NUXT_PUBLIC_COOKIEBOT_ID=""
 ENV NUXT_PUBLIC_COOKIEBOT_ID=$NUXT_PUBLIC_COOKIEBOT_ID
+# Conteneur Google Tag Manager (destinataire du signal Consent Mode vers AdSense).
+#   docker build --build-arg NUXT_PUBLIC_GTM_ID=GTM-XXXXXXXX .
+ARG NUXT_PUBLIC_GTM_ID=""
+ENV NUXT_PUBLIC_GTM_ID=$NUXT_PUBLIC_GTM_ID
 COPY package.json package-lock.json* ./
 RUN npm ci --no-audit --no-fund
 COPY . .

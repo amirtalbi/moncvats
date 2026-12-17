@@ -5,9 +5,9 @@
  *   au build via NUXT_PUBLIC_ADSENSE_CLIENT (voir .env.example, docs/adsense.md).
  * - Sans clé, aucun markup ni script n'est emis : le site reste propre.
  * - Le consentement (bandeau + Consent Mode v2) est gere par Cookiebot (CMP
- *   certifie) — voir app/plugins/cookiebot.client.ts. Le script AdSense est
- *   charge dans tous les cas ; Cookiebot decide de son execution et de la
- *   personnalisation des annonces selon le choix Accept/Decline.
+ *   certifie) — script dans le head statique via useHead (app.vue). Le script
+ *   AdSense est charge dans tous les cas ; Cookiebot decide de son execution et
+ *   de la personnalisation des annonces selon le choix Accept/Decline.
  */
 
 /** A appeler depuis un setup de composant (contexte app Nuxt requis). */

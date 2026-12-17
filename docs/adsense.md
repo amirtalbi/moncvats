@@ -51,13 +51,16 @@ Remplacer chaque `slot="000000000X"` par le slot id réel du bloc AdSense.
 ## 5. Consentement / RGPD — Cookiebot (CMP certifié)
 
 Le consentement est géré par **Cookiebot**, un CMP certifié (IAB TCF / politique UE
-de Google). Son script est injecté au chargement par `app/plugins/cookiebot.client.ts`
-avec l'identifiant du compte (`NUXT_PUBLIC_COOKIEBOT_ID`, attribut `data-cbid`) et
+de Google). Son script est placé dans le **head statique** par `useHead` (app.vue) —
+pas injecté après coup — pour que le scanner Cookiebot le détecte. Attributs
+`data-cbid` (identifiant du compte, `NUXT_PUBLIC_COOKIEBOT_ID`) et
 `data-blockingmode="auto"`.
 
 - Cookiebot affiche son **bandeau Accept/Decline** (2 choix), stocke le consentement
-  et **transmet l'état à Google via le Consent Mode v2** (intégration Google à activer
-  dans le tableau de bord Cookiebot).
+  et **transmet l'état à Google via le Consent Mode v2**. Le signal est reçu par le
+  conteneur **Google Tag Manager** (`NUXT_PUBLIC_GTM_ID`, chargé dans le head par
+  app.vue) qui le transmet à AdSense — intégration Google à activer dans le tableau de
+  bord Cookiebot.
 - **Accepté** : `ad_storage`/`ad_personalization` = `granted` → AdSense dépose des
   cookies et personnalise les annonces.
 - **Refusé (Decline)** : `ad_storage`/`ad_personalization` = `denied` → Google sert des
@@ -71,12 +74,15 @@ avec l'identifiant du compte (`NUXT_PUBLIC_COOKIEBOT_ID`, attribut `data-cbid`) 
 1. Compte sur cookiebot.com (offre gratuite) → ajouter le domaine `mon-cv-ats.fr` →
    récupérer le **CookieID** (`data-cbid`).
 2. `NUXT_PUBLIC_COOKIEBOT_ID=<cookieid>` dans `.env` (voir `.env.example`).
-3. Cookiebot → **Intégrations → Google** : activer la transmission du consentement
+3. `NUXT_PUBLIC_GTM_ID=<GTM-XXXXXXX>` dans `.env` : conteneur Google Tag Manager qui
+   reçoit le signal Consent Mode et le transmet à AdSense (tagmanager.google.com).
+4. Cookiebot → **Intégrations → Google** : activer la transmission du consentement
    (Consent Mode) pour AdSense.
-4. Bandeau en **Accept/Decline** (2 options) — correspond au choix tout-ou-rien.
+5. Bandeau en **Accept/Decline** (2 options) — correspond au choix tout-ou-rien.
 
-> Le bandeau maison précédent (`AdConsentBar` + Consent Mode manuel + tag Google) a
-> été retiré : Cookiebot le remplace (bandeau certifié + signal Consent Mode).
+> Le bandeau maison précédent (`AdConsentBar` + Consent Mode manuel) a été retiré :
+> Cookiebot le remplace (bandeau certifié). Le conteneur GTM est remis comme simple
+> destinataire du signal Consent Mode — pas de logique de consentement dans GTM.
 
 ## 6. ads.txt
 

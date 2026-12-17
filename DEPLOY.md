@@ -32,6 +32,8 @@ NUXT_PUBLIC_UMAMI_WEBSITE_ID=
 # Identifiant du compte Cookiebot (data-cbid) : bandeau de consentement certifié.
 # Le récupérer sur cookiebot.com (voir docs/adsense.md §5). Vide = aucun bandeau.
 NUXT_PUBLIC_COOKIEBOT_ID=bdcebb15-fcec-4ac1-9c29-fadef19d394f
+# Conteneur Google Tag Manager : destinataire du signal Consent Mode vers AdSense.
+NUXT_PUBLIC_GTM_ID=GTM-WQBJFJNB
 # Secrets analytics : générer avec openssl rand -hex 32 / openssl rand -hex 16
 UMAMI_APP_SECRET=REMPLACER-par-openssl-rand-hex-32
 UMAMI_DB_PASSWORD=REMPLACER-par-openssl-rand-hex-16
@@ -59,6 +61,8 @@ Vérifier : `curl -I https://mon-cv-ats.fr` puis le dashboard Traefik
       (Consent Mode — voir docs/adsense.md §5).
 - [ ] Cookiebot → « Intégrations → Google » : transmission du consentement (Consent
       Mode) activée pour AdSense ; `NUXT_PUBLIC_COOKIEBOT_ID` renseigné.
+- [ ] GTM chargé : `NUXT_PUBLIC_GTM_ID` renseigné, conteneur `GTM-WQBJFJNB` visible
+      dans le head (Tag Assistant) — destinataire du signal Consent Mode.
 - [ ] AdSense → « Paramètres → Validation du site » : soumettre le site
       (contenu + trafic minimum avant soumission, voir docs/adsense.md).
 - [ ] Une fois les blocs AdSense créés : remplacer les slots placeholder

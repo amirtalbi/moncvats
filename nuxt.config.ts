@@ -81,7 +81,8 @@ export default defineNuxtConfig({
       adSenseClient: process.env.NUXT_PUBLIC_ADSENSE_CLIENT ?? '',
       umamiScriptUrl: process.env.NUXT_PUBLIC_UMAMI_SCRIPT_URL ?? '',
       umamiWebsiteId: process.env.NUXT_PUBLIC_UMAMI_WEBSITE_ID ?? '',
-      cookiebotId: process.env.NUXT_PUBLIC_COOKIEBOT_ID ?? ''
+      cookiebotId: process.env.NUXT_PUBLIC_COOKIEBOT_ID ?? '',
+      gtmId: process.env.NUXT_PUBLIC_GTM_ID ?? ''
     }
   }
 })
