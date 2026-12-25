@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useCvStore } from '~/stores/cv'
 import Field from './Field.vue'
 
 const store = useCvStore()
-const profil = store.cv.profil
+// Référence réactive : store.cv est remplacé au chargement (init/import/exemple).
+// Une capture figée pointerait sur un objet détaché → champs profil non sauvés.
+const profil = computed(() => store.cv.profil)
 </script>
 
 <template>

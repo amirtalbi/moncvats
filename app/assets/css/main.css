@@ -240,61 +240,87 @@ summary:focus-visible {
   font-family: Arial, Helvetica, sans-serif;
   color: #111827;
   background: #ffffff;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
+/* En-tete : nom fort, titre en accent, contact discret, filet separateur. */
 .cv-ats h1 {
-  font-size: 22px;
-  font-weight: bold;
+  font-size: 24px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.cv-ats .cv-title {
+  font-size: 13px;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  color: #047857;
+  margin-top: 3px;
 }
 
 .cv-ats .cv-contact {
   font-size: 11px;
-  margin-top: 2px;
+  color: #4b5563;
+  margin-top: 3px;
 }
 
+.cv-ats .cv-header-rule {
+  border-top: 2px solid #047857;
+  margin-top: 12px;
+}
+
+/* Sections : titre en accent + filet clair, plus d'air. */
 .cv-ats .cv-section-title {
-  font-size: 13px;
-  font-weight: bold;
+  font-size: 14px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  border-bottom: 1px solid #111827;
-  margin-top: 14px;
-  padding-bottom: 2px;
+  letter-spacing: 1.2px;
+  color: #047857;
+  margin-top: 22px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #d1d5db;
 }
 
 .cv-ats .cv-item {
-  margin-top: 8px;
+  margin-top: 12px;
 }
 
 .cv-ats .cv-item-head {
-  font-weight: bold;
-  font-size: 12px;
+  font-weight: 700;
+  font-size: 13px;
 }
 
 .cv-ats .cv-item-sub {
-  font-size: 11px;
-  color: #374151;
+  font-size: 11.5px;
+  color: #4b5563;
+  margin-top: 2px;
 }
 
 .cv-ats .cv-dates {
-  font-size: 11px;
-  color: #374151;
+  font-size: 11.5px;
+  color: #4b5563;
 }
 
 .cv-ats .cv-bullet {
-  font-size: 11px;
-  margin-left: 14px;
+  font-size: 11.5px;
+  margin-left: 16px;
+  margin-top: 4px;
 }
 
 .cv-ats .cv-bullet::before {
   content: '\2022  ';
+  color: #047857;
 }
 
 .cv-ats .cv-line {
-  font-size: 11px;
+  font-size: 11.5px;
+  margin-top: 4px;
+}
+
+.cv-ats .cv-line strong {
+  color: #111827;
 }
 
 /* Impression : le PDF client peut aussi passer par window.print() en secours */

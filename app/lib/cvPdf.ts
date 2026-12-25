@@ -15,6 +15,11 @@ const MARGIN = 42
 const CONTENT_WIDTH = PAGE_WIDTH - MARGIN * 2
 const MAX_PAGES = 2 // CA3 : deux pages maximum
 
+const ACCENT: [number, number, number] = [4, 120, 87] // emerald-700 (marque)
+const INK: [number, number, number] = [17, 24, 39]
+const MUTED: [number, number, number] = [75, 85, 99]
+const RULE: [number, number, number] = [209, 213, 219]
+
 export interface CvPdfResult {
   doc: jsPDF
   pages: number
@@ -45,59 +50,80 @@ export function buildCvPdf(cv: CvData, selection: SelectionOffre): CvPdfResult {
   }
 
   const sectionTitle = (title: string) => {
-    ensureSpace(30)
+    ensureSpace(40)
     doc.setFont('helvetica', 'bold')
-    doc.setFontSize(10)
-    doc.setTextColor(17, 24, 39)
+    doc.setFontSize(14)
+    doc.setTextColor(...ACCENT)
     doc.text(title.toUpperCase(), MARGIN, y)
-    y += 4
-    doc.setDrawColor(17, 24, 39)
+    y += 6
+    doc.setDrawColor(...RULE)
     doc.setLineWidth(0.7)
     doc.line(MARGIN, y, PAGE_WIDTH - MARGIN, y)
-    y += 10
+    y += 14
   }
 
-  const paragraph = (text: string, size = 9.5, indent = 0) => {
+  const paragraph = (text: string, size = 10.5, indent = 0) => {
     if (!text) return
     doc.setFont('helvetica', 'normal')
     doc.setFontSize(size)
     const lines = doc.splitTextToSize(text, CONTENT_WIDTH - indent) as string[]
     for (const line of lines) {
-      ensureSpace(size + 3)
+      ensureSpace(size + 4)
       if (overflow) return
       doc.text(line, MARGIN + indent, y)
-      y += size + 3
+      y += size + 4
     }
   }
 
   const bullet = (text: string) => {
     if (!text) return
     doc.setFont('helvetica', 'normal')
-    doc.setFontSize(9)
-    const lines = doc.splitTextToSize(text, CONTENT_WIDTH - 12) as string[]
+    doc.setFontSize(10)
+    const lines = doc.splitTextToSize(text, CONTENT_WIDTH - 14) as string[]
     lines.forEach((line, index) => {
-      ensureSpace(12)
+      ensureSpace(13)
       if (overflow) return
-      if (index === 0) doc.text('•', MARGIN + 2, y)
-      doc.text(line, MARGIN + 12, y)
-      y += 12
+      if (index === 0) {
+        doc.setTextColor(...ACCENT)
+        doc.text('•', MARGIN + 2, y)
+        doc.setTextColor(...INK)
+      }
+      doc.text(line, MARGIN + 14, y)
+      y += 13
     })
-    y += 1
+    y += 2
+  }
+
+  // Ligne stylée avec retour à la ligne : évite le débordement à droite pour
+  // les valeurs longues (titre, email, URL, poste, etablissement…).
+  const wrappedLine = (
+    text: string,
+    opts: { size?: number; bold?: boolean; italic?: boolean; color?: [number, number, number] } = {}
+  ) => {
+    if (!text) return
+    const { size = 10.5, bold = false, italic = false, color = INK } = opts
+    doc.setFont('helvetica', italic ? 'italic' : bold ? 'bold' : 'normal')
+    doc.setFontSize(size)
+    doc.setTextColor(color[0], color[1], color[2])
+    const lines = doc.splitTextToSize(text, CONTENT_WIDTH) as string[]
+    for (const l of lines) {
+      ensureSpace(size + 4)
+      if (overflow) return
+      doc.text(l, MARGIN, y)
+      y += size + 4
+    }
   }
 
   // ----- En-tete : informations de contact dans le corps (contrainte ATS) -----
   const fullName = [cv.profil.prenom, cv.profil.nom].filter(Boolean).join(' ')
   doc.setFont('helvetica', 'bold')
-  doc.setFontSize(17)
-  doc.setTextColor(17, 24, 39)
+  doc.setFontSize(24)
+  doc.setTextColor(...INK)
   doc.text(fullName.toUpperCase() || 'VOTRE NOM', MARGIN, y)
-  y += 16
+  y += 28
 
   if (cv.profil.titre) {
-    doc.setFont('helvetica', 'normal')
-    doc.setFontSize(11)
-    doc.text(cv.profil.titre, MARGIN, y)
-    y += 14
+    wrappedLine(cv.profil.titre.toUpperCase(), { size: 12, bold: true, color: ACCENT })
   }
 
   const contactBits = [
@@ -106,21 +132,21 @@ export function buildCvPdf(cv: CvData, selection: SelectionOffre): CvPdfResult {
     cv.profil.ville
   ].filter(Boolean)
   if (contactBits.length > 0) {
-    doc.setFontSize(9)
-    doc.setTextColor(55, 65, 81)
-    doc.text(contactBits.join('  |  '), MARGIN, y)
-    y += 12
+    wrappedLine(contactBits.join('  |  '), { size: 10.5, color: MUTED })
   }
 
   for (const lien of cv.profil.liens) {
     if (!lien.url) continue
-    doc.setFontSize(9)
-    doc.setTextColor(55, 65, 81)
     const label = lien.label ? `${lien.label} : ` : ''
-    doc.text(`${label}${lien.url}`, MARGIN, y)
-    y += 12
+    wrappedLine(`${label}${lien.url}`, { size: 10.5, color: MUTED })
   }
-  y += 4
+
+  // Filet d'accent sous l'en-tete : separation visuelle claire.
+  y += 10
+  doc.setDrawColor(...ACCENT)
+  doc.setLineWidth(2)
+  doc.line(MARGIN, y, PAGE_WIDTH - MARGIN, y)
+  y += 16
 
   // ----- Profil -----
   if (cv.profil.texte) {
@@ -138,28 +164,20 @@ export function buildCvPdf(cv: CvData, selection: SelectionOffre): CvPdfResult {
     for (const experience of selectedExperiences) {
       ensureSpace(40)
       if (overflow) break
-      doc.setFont('helvetica', 'bold')
-      doc.setFontSize(10.5)
-      doc.setTextColor(17, 24, 39)
-      doc.text(experience.poste || 'Poste', MARGIN, y)
-      y += 12
+      wrappedLine(experience.poste || 'Poste', { size: 12, bold: true })
 
       const sub = [experience.entreprise, formatPeriode(experience.debut, experience.fin)]
         .filter(Boolean)
         .join('  |  ')
       if (sub) {
-        doc.setFont('helvetica', 'italic')
-        doc.setFontSize(9)
-        doc.setTextColor(55, 65, 81)
-        doc.text(sub, MARGIN, y)
-        y += 13
+        wrappedLine(sub, { size: 10.5, italic: true, color: MUTED })
       }
 
       const missions = experience.missions.filter(
         (m) => selection.inclus.missions.includes(m.id)
       )
       for (const mission of missions) bullet(mission.texte)
-      y += 4
+      y += 6
     }
   }
 
@@ -169,24 +187,15 @@ export function buildCvPdf(cv: CvData, selection: SelectionOffre): CvPdfResult {
     for (const formation of cv.formations) {
       ensureSpace(30)
       if (overflow) break
-      doc.setFont('helvetica', 'bold')
-      doc.setFontSize(9.5)
-      doc.setTextColor(17, 24, 39)
-      doc.text(formation.etablissement || 'Etablissement', MARGIN, y)
-      y += 11
+      wrappedLine(formation.etablissement || 'Etablissement', { size: 12, bold: true })
       if (formation.diplome) {
-        doc.setFont('helvetica', 'normal')
-        doc.text(formation.diplome, MARGIN, y)
-        y += 11
+        wrappedLine(formation.diplome, { size: 10.5 })
       }
       const periode = formatPeriode(formation.debut, formation.fin)
       if (periode) {
-        doc.setFontSize(9)
-        doc.setTextColor(55, 65, 81)
-        doc.text(periode, MARGIN, y)
-        y += 12
+        wrappedLine(periode, { size: 10.5, color: MUTED })
       }
-      y += 3
+      y += 5
     }
   }
 
@@ -207,18 +216,22 @@ export function buildCvPdf(cv: CvData, selection: SelectionOffre): CvPdfResult {
       ensureSpace(14)
       if (overflow) break
       doc.setFont('helvetica', 'bold')
-      doc.setFontSize(9)
-      doc.setTextColor(17, 24, 39)
-      doc.text(`${categorie} :`, MARGIN, y)
+      doc.setFontSize(10.5)
+      doc.setTextColor(...INK)
+      const label = `${categorie} :`
+      doc.text(label, MARGIN, y)
+      // Indent = largeur reelle du libelle (+ marge) : evite le chevauchement
+      // libelle / premiere valeur sur la meme ligne.
+      const indent = doc.getTextDimensions(label, { fontSize: 10.5 }).w + 6
       doc.setFont('helvetica', 'normal')
-      const lines = doc.splitTextToSize(noms.join(', '), CONTENT_WIDTH - 20) as string[]
-      lines.forEach((line, index) => {
-        ensureSpace(12)
+      const lines = doc.splitTextToSize(noms.join(', '), CONTENT_WIDTH - indent) as string[]
+      lines.forEach((line) => {
+        ensureSpace(13)
         if (overflow) return
-        doc.text(line, MARGIN + (index === 0 ? 60 : 0), y)
-        y += 11
+        doc.text(line, MARGIN + indent, y)
+        y += 13
       })
-      y += 2
+      y += 3
     }
   }
 

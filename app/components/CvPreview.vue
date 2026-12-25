@@ -43,11 +43,12 @@ const fullName = computed(() =>
   <div class="cv-ats mx-auto w-full max-w-[760px] rounded-md border border-gray-300 p-8 shadow-sm">
     <!-- En-tete : contact dans le corps, jamais en en-tete/pied de page -->
     <h1>{{ fullName || 'Prénom Nom' }}</h1>
-    <p v-if="cv.profil.titre" class="mt-1 text-[13px] font-semibold">{{ cv.profil.titre }}</p>
+    <p v-if="cv.profil.titre" class="cv-title">{{ cv.profil.titre }}</p>
     <p v-if="contact" class="cv-contact">{{ contact }}</p>
     <p v-for="lien in cv.profil.liens" :key="lien.url || lien.label" class="cv-contact">
       <span v-if="lien.label">{{ lien.label }} : </span>{{ lien.url }}
     </p>
+    <div class="cv-header-rule"></div>
 
     <template v-if="cv.profil.texte">
       <h2 class="cv-section-title">Profil</h2>
